@@ -3,13 +3,14 @@ using System.Linq;
 using UnityEngine;
 using SubGame.Core;
 using SubGame.Core.Entities;
+using SubGame.Unity.UI;
 
 namespace SubGame.GameManagement
 {
     /// <summary>
     /// Manages game flow including win/lose conditions and game state transitions.
     /// </summary>
-    public class GameFlowController : MonoBehaviour
+    public class GameFlowController : MonoBehaviour, IGameFlowController
     {
         [Header("References")]
         [SerializeField] private GameManager _gameManager;

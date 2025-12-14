@@ -29,7 +29,7 @@ namespace SubGame.Core.Entities
         public int MaxHealth { get; }
 
         /// <inheritdoc/>
-        public int MovementRange { get; }
+        public virtual int MovementRange { get; }
 
         /// <inheritdoc/>
         public int AttackRange { get; }

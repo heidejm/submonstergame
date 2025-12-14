@@ -9,6 +9,7 @@ using SubGame.Core.Entities;
 using SubGame.Core.Grid;
 using SubGame.Core.TurnManagement;
 using SubGame.Unity.Presentation;
+using SubGame.Unity.UI;
 
 namespace SubGame.GameManagement
 {
@@ -31,6 +32,10 @@ namespace SubGame.GameManagement
         [Header("References")]
         [SerializeField] private GridVisualizer _gridVisualizer;
         [SerializeField] private RuntimeGridRenderer _runtimeGridRenderer;
+
+        [Header("UI")]
+        [SerializeField] private SubmarineHUD _submarineHUD;
+        [SerializeField] private SubmarineDetailCard _submarineDetailCard;
 
         private GameState _gameState;
         private Dictionary<Guid, EntityView> _entityViews = new Dictionary<Guid, EntityView>();
@@ -308,6 +313,18 @@ namespace SubGame.GameManagement
             else
             {
                 _selectedEntityView = null;
+            }
+
+            // Update submarine UI
+            if (entity is Submarine sub)
+            {
+                _submarineHUD?.SetActiveSub(sub);
+                _submarineDetailCard?.SetActiveSub(sub);
+            }
+            else
+            {
+                _submarineHUD?.Clear();
+                _submarineDetailCard?.SetActiveSub(null);
             }
 
             OnActiveEntityChanged?.Invoke(entity);

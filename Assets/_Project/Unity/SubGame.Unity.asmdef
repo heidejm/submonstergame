@@ -2,7 +2,8 @@
     "name": "SubGame.Unity",
     "rootNamespace": "SubGame.Unity",
     "references": [
-        "SubGame.Core"
+        "SubGame.Core",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

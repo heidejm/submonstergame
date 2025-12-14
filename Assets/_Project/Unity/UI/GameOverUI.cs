@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 
 namespace SubGame.Unity.UI
 {
@@ -11,8 +10,8 @@ namespace SubGame.Unity.UI
     {
         [Header("UI Elements")]
         [SerializeField] private GameObject _panel;
-        [SerializeField] private TextMeshProUGUI _titleText;
-        [SerializeField] private TextMeshProUGUI _messageText;
+        [SerializeField] private Text _titleText;
+        [SerializeField] private Text _messageText;
         [SerializeField] private Button _restartButton;
         [SerializeField] private Image _backgroundImage;
 
@@ -27,7 +26,9 @@ namespace SubGame.Unity.UI
         [SerializeField] private Color _defeatColor = new Color(0.6f, 0.2f, 0.2f, 0.9f);
 
         [Header("References")]
-        [SerializeField] private GameManagement.GameFlowController _gameFlowController;
+        [SerializeField] private GameFlowControllerRef _gameFlowControllerRef;
+
+        private IGameFlowController _gameFlowController;
 
         private void Start()
         {
@@ -37,10 +38,20 @@ namespace SubGame.Unity.UI
                 _panel.SetActive(false);
             }
 
-            // Find GameFlowController if not assigned
+            // Get GameFlowController from reference or find it
+            _gameFlowController = _gameFlowControllerRef as IGameFlowController;
             if (_gameFlowController == null)
             {
-                _gameFlowController = FindFirstObjectByType<GameManagement.GameFlowController>();
+                var controller = FindFirstObjectByType<MonoBehaviour>();
+                // Try to find any MonoBehaviour that implements IGameFlowController
+                foreach (var mb in FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None))
+                {
+                    if (mb is IGameFlowController gfc)
+                    {
+                        _gameFlowController = gfc;
+                        break;
+                    }
+                }
             }
 
             // Subscribe to game end event
@@ -114,10 +125,21 @@ namespace SubGame.Unity.UI
 
         private void OnRestartClicked()
         {
-            if (_gameFlowController != null)
-            {
-                _gameFlowController.RestartGame();
-            }
+            _gameFlowController?.RestartGame();
         }
     }
+
+    /// <summary>
+    /// Interface for game flow controller to avoid assembly reference issues.
+    /// </summary>
+    public interface IGameFlowController
+    {
+        event System.Action<bool> OnGameEnded;
+        void RestartGame();
+    }
+
+    /// <summary>
+    /// Placeholder for serialized reference.
+    /// </summary>
+    public class GameFlowControllerRef : MonoBehaviour { }
 }

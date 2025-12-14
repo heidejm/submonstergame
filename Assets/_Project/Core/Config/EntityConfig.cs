@@ -59,6 +59,26 @@ namespace SubGame.Core.Config
     public class SubmarineConfig : EntityConfig
     {
         /// <summary>
+        /// Maximum crew capacity.
+        /// </summary>
+        public int CrewCapacity { get; set; } = 6;
+
+        /// <summary>
+        /// Number of weapon hardpoint slots.
+        /// </summary>
+        public int WeaponSlots { get; set; } = 2;
+
+        /// <summary>
+        /// Number of engine hardpoint slots.
+        /// </summary>
+        public int EngineSlots { get; set; } = 1;
+
+        /// <summary>
+        /// Number of utility hardpoint slots.
+        /// </summary>
+        public int UtilitySlots { get; set; } = 1;
+
+        /// <summary>
         /// Creates a default submarine configuration.
         /// </summary>
         public SubmarineConfig()
